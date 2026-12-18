@@ -113,6 +113,8 @@ main{max-width:760px;margin:auto;padding:14px 16px 100px}
 .f{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .f label{display:grid;gap:4px;font-size:13px;color:var(--mute);font-weight:500}
 .f .w{grid-column:1/-1}
+.two{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:8px}
+.two>span{font:800 30px "Barlow Condensed",sans-serif;padding-bottom:6px;color:var(--mute)}
 .f input,.f select,.f textarea,textarea{min-height:46px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:8px 12px;font-size:16px;width:100%}
 .tg{display:flex;gap:8px}
 .tg button{flex:1;min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:12px;font-weight:600}
@@ -142,11 +144,14 @@ svg.spark{width:100%;height:110px;display:block}
 {
 const DEF=[
 // [name, cat, type, desc]  type: w=weight, t=time (lower better), r=reps, a=AMRAP rounds+reps
-["Back Squat","lifts","w"],["Front Squat","lifts","w"],["Overhead Squat","lifts","w"],["Deadlift","lifts","w"],["Sumo Deadlift","lifts","w"],
-["Clean","lifts","w"],["Power Clean","lifts","w"],["Hang Clean","lifts","w"],["Hang Power Clean","lifts","w"],["Clean & Jerk","lifts","w"],
-["Snatch","lifts","w"],["Power Snatch","lifts","w"],["Hang Snatch","lifts","w"],["Hang Power Snatch","lifts","w"],["Squat Snatch","lifts","w"],
-["Jerk","lifts","w"],["Push Jerk","lifts","w"],["Split Jerk","lifts","w"],["Push Press","lifts","w"],["Strict Press","lifts","w"],
-["Bench Press","lifts","w"],["Thruster","lifts","w"],["Cluster","lifts","w"],["Weighted Pull-up","lifts","w"],
+["Back Squat","lifts","w"],["Front Squat","lifts","w"],["Overhead Squat","lifts","w"],["Deadlift","lifts","w"],
+["Power Clean","lifts","w"],["Squat Clean","lifts","w"],["Hang Power Clean","lifts","w"],["Hang Squat Clean","lifts","w"],["Clean & Jerk","lifts","w"],
+["Snatch","lifts","w"],["Power Snatch","lifts","w"],["Squat Snatch","lifts","w"],
+["Push Jerk","lifts","w"],["Split Jerk","lifts","w"],["Push Press","lifts","w"],["Shoulder Press","lifts","w"],
+["Bench Press","lifts","w"],["Thruster","lifts","w"],
+// retired lifts: hidden unless they already have results saved
+["Sumo Deadlift","lifts","w","",1],["Clean","lifts","w","",1],["Hang Clean","lifts","w","",1],["Hang Snatch","lifts","w","",1],["Hang Power Snatch","lifts","w","",1],
+["Jerk","lifts","w","",1],["Strict Press","lifts","w","",1],["Cluster","lifts","w","",1],["Weighted Pull-up","lifts","w","",1],
 ["Max Pull-ups (kipping)","gym","r"],["Max Strict Pull-ups","gym","r"],["Max Chest-to-Bar","gym","r"],["Max Bar Muscle-ups","gym","r"],["Max Ring Muscle-ups","gym","r"],
 ["Max Strict HSPU","gym","r"],["Max Kipping HSPU","gym","r"],["Max Toes-to-Bar","gym","r"],["Max Double-Unders","gym","r"],["Max Push-ups","gym","r"],
 ["Max Ring Dips","gym","r"],["Max Pistols","gym","r"],["Handstand Walk (ft)","gym","r"],["Max Burpees 1 min","gym","r"],
@@ -183,7 +188,7 @@ const DEF=[
 ["Lumberjack 20","heroes","t"],["Manion","heroes","t"],["McGhee","heroes","a"],["Nutts","heroes","t"],["Small","heroes","t"],["The Seven","heroes","t"],["Tommy V","heroes","t"],["Whitten","heroes","t"],["Wittman","heroes","t"]
 ];
 const slug=s=>s.toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-const BASE=DEF.map(([n,c,t,d])=>({id:slug(n),n,c,t,d:d||''}));
+const BASE=DEF.map(([n,c,t,d,h])=>({id:slug(n),n,c,t,d:d||'',h:!!h}));
 const TABS=[["lifts","Lifts"],["gym","Skills & Cardio"],["girls","Girls"],["heroes","Heroes"],["custom","Custom"]];
 const TYPES={w:"Weight",t:"Time (faster is better)",r:"Reps / count",a:"Rounds + reps (AMRAP)"};
 const $=i=>document.getElementById(i);
@@ -196,7 +201,7 @@ const LK='crossfit-prs-v1';
 
 // ---------- scoring ----------
 const parseScore=(t,s)=>{s=String(s).trim();if(!s)return null;
-  if(t==='t'){const p=s.split(':').map(Number);if(p.some(isNaN)||p.length>3)return null;return p.reduce((a,b)=>a*60+b,0)}
+  if(t==='t'){const p=s.replace(/[.,]/g,':').split(':').map(Number);if(p.some(isNaN)||p.length>3)return null;return p.reduce((a,b)=>a*60+b,0)}
   if(t==='a'){const m=s.match(/^(\d+)\s*(?:\+\s*(\d+))?$/);if(!m)return null;return +m[1]*1000+(+(m[2]||0))}
   const n=parseFloat(s.replace(',','.'));return isNaN(n)||n<0?null:n};
 const fmtTime=v=>{v=Math.round(v);const h=Math.floor(v/3600),m=Math.floor(v%3600/60),s=v%60;return(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s).padStart(2,'0')};
@@ -208,7 +213,7 @@ const cmpV=(m,e)=>m.t==='w'?toKg(e.v,e.u||'lb'):e.v;
 const better=(m,a,b)=>m.t==='t'?cmpV(m,a)<cmpV(m,b):cmpV(m,a)>cmpV(m,b);
 const bestOf=(m,es)=>{let b=null;for(const e of es){if(!b||better(m,e,b)||(cmpV(m,e)===cmpV(m,b)&&e.rx&&!b.rx))b=e}return b};
 const entries=id=>(data[id]?.entries||[]).slice().sort((a,b)=>(b.d||'').localeCompare(a.d||'')||(b.ts||0)-(a.ts||0));
-const allMoves=()=>{const out=BASE.slice();for(const[id,o]of Object.entries(data))if(o&&o.custom)out.push({id,n:o.n,c:'custom',t:o.t,d:o.desc||'',sub:o.cat});return out};
+const allMoves=()=>{const out=BASE.filter(m=>!m.h||(data[m.id]?.entries||[]).length);for(const[id,o]of Object.entries(data))if(o&&o.custom)out.push({id,n:o.n,c:'custom',t:o.t,d:o.desc||'',sub:o.cat});return out};
 const mv=id=>allMoves().find(m=>m.id===id);
 
 // ---------- storage ----------
@@ -259,13 +264,13 @@ function refreshSheet(){if(cur&&ov.classList.contains('on'))openMove(cur,true)}
 function openMove(id,keep){
   const m=mv(id);if(!m)return closeSheet();cur=id;
   const es=entries(id),b=bestOf(m,es);
-  const keepVals=keep?{v:$('ev')?.value,d:$('ed')?.value,n:$('en')?.value,rx:$('rxY')?.getAttribute('aria-pressed')}:null;
+  const keepVals=keep?{v:$('ev')?.value,v2:$('ev2')?.value,d:$('ed')?.value,n:$('en')?.value,rx:$('rxY')?.getAttribute('aria-pressed')}:null;
   const ph=m.t==='w'?'e.g. 185':m.t==='t'?'mm:ss e.g. 4:32':m.t==='a'?'rounds+reps e.g. 18+7':'e.g. 25';
   let html=`<div class="shead"><div><h2>${esc(m.n)}</h2>${m.d?`<p class="desc">${esc(m.d)}</p>`:''}</div><button class="x" data-close aria-label="Close">✕</button></div>`;
   html+=b?`<div class="hero"><svg aria-hidden="true"><use href="#skull"/></svg><div><span>Current PR${b.rx===false?' (scaled)':''}</span><div class="big">${esc(show(m,b))}</div></div><span>${esc(fmtDate(b.d))}</span></div>`
          :`<div class="hero"><svg aria-hidden="true"><use href="#skull"/></svg><div><span>No PR yet</span><div class="big">—</div></div><span>Log your first one below</span></div>`;
   html+=`<div class="box"><h3>Log a result</h3><form id="ef" class="f" novalidate>
-    <label>${m.t==='w'?'Weight ('+cfg.unit+')':m.t==='t'?'Time':m.t==='a'?'Score':'Reps'}<input id="ev" ${m.t==='t'||m.t==='a'?'inputmode="numeric"':'inputmode="decimal"'} placeholder="${ph}" autocomplete="off"></label>
+    ${m.t==='t'||m.t==='a'?`<div class="w two"><label>${m.t==='t'?'Minutes':'Rounds'}<input id="ev" type="number" inputmode="numeric" min="0" step="1" placeholder="${m.t==='t'?'e.g. 13':'e.g. 18'}" autocomplete="off"></label><span>${m.t==='t'?':':'+'}</span><label>${m.t==='t'?'Seconds':'Reps'}<input id="ev2" type="number" inputmode="numeric" min="0" step="1" placeholder="${m.t==='t'?'e.g. 15':'e.g. 11'}" autocomplete="off"></label></div>`:`<label>${m.t==='w'?'Weight ('+cfg.unit+')':'Reps'}<input id="ev" inputmode="decimal" placeholder="${ph}" autocomplete="off"></label>`}
     <label>Date<input id="ed" type="date" value="${today()}" max="${today()}"></label>
     <div class="w tg" role="group" aria-label="Rx or scaled"><button type="button" id="rxY" aria-pressed="true">Rx</button><button type="button" id="rxN" aria-pressed="false">Scaled</button></div>
     <p class="w desc" style="margin:-4px 0 0;font-size:13px">Logging an old result? Just change the date.</p>
@@ -277,7 +282,7 @@ function openMove(id,keep){
   if(es.length){html+=`<div class="box"><h3>History (${es.length})</h3><ul class="hist">${es.map(e=>`<li><span class="v">${esc(show(m,e))}</span><span class="m"><b>${esc(fmtDate(e.d))}</b>${e===b?'<span class="badge">PR</span>':''}${e.rx===false?' · Scaled':' · Rx'}${e.n?'<br>'+esc(e.n):''}</span><button class="del" data-del="${e.ts}" aria-label="Delete entry">🗑</button></li>`).join('')}</ul></div>`}
   if(m.c==='custom')html+=`<button class="sec danger" id="delMv">Delete this custom movement</button>`;
   if(!keep||!ov.classList.contains('on'))openSheet(html);else{const st=sh.scrollTop;sh.innerHTML='<div class="grab"></div>'+html;sh.scrollTop=st}
-  if(keepVals){if(keepVals.v)$('ev').value=keepVals.v;if(keepVals.d)$('ed').value=keepVals.d;if(keepVals.n)$('en').value=keepVals.n;if(keepVals.rx==='false')setRx(false)}
+  if(keepVals){if(keepVals.v)$('ev').value=keepVals.v;if(keepVals.v2&&$('ev2'))$('ev2').value=keepVals.v2;if(keepVals.d)$('ed').value=keepVals.d;if(keepVals.n)$('en').value=keepVals.n;if(keepVals.rx==='false')setRx(false)}
   if(es.length>1)drawSpark(m,es);
 }
 function setRx(y){$('rxY').setAttribute('aria-pressed',y);$('rxN').setAttribute('aria-pressed',!y)}
@@ -290,15 +295,15 @@ function drawSpark(m,es){const svg=$('spark');const pts=es.slice().reverse();con
   svg.innerHTML=`<path d="${d}" fill="none" stroke="#c1121f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`+vs.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="4.5" fill="#c1121f"/>`).join('');
 }
 function saveEntry(){
-  const m=mv(cur),raw=$('ev').value,v=parseScore(m.t,raw);
-  if(v===null){$('err').textContent=m.t==='t'?'Enter a time like 4:32 or 1:02:15.':m.t==='a'?'Enter rounds, or rounds+reps like 18+7.':'Enter a number.';return}
+  const m=mv(cur);let raw=$('ev').value.trim();if(m.t==='t'||m.t==='a'){const b2=$('ev2').value.trim();if(m.t==='t'&&b2!==''&&+b2>59){$('err').textContent='Seconds should be 0 to 59.';return}if(raw===''&&b2==='')raw='';else raw=(raw||'0')+(m.t==='t'?':':'+')+(b2||'0')}const v=parseScore(m.t,raw);
+  if(v===null){$('err').textContent=m.t==='t'?'Enter minutes and seconds.':m.t==='a'?'Enter rounds and reps.':'Enter a number.';return}
   const e={v,d:$('ed').value||today(),rx:$('rxY').getAttribute('aria-pressed')==='true',n:$('en').value.trim(),ts:Date.now()};
   if(m.t==='w')e.u=cfg.unit;
   const prev=bestOf(m,data[cur]?.entries||[]);
   data[cur]=data[cur]||{entries:[]};data[cur].entries=(data[cur].entries||[]).concat(e);
   persist(cur);
   const isPR=!prev||better(m,e,prev);
-  $('ev').value='';$('en').value='';openMove(cur,true);
+  $('ev').value='';if($('ev2'))$('ev2').value='';$('en').value='';openMove(cur,true);
   toast(isPR?'💀 New PR! '+show(m,e):'Saved '+show(m,e));
 }
 
