@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My PRs</title>
+<meta name="claude:search" content="A personal record tracker for CrossFit athletes. Log and update PRs for barbell lifts, gymnastics skills, benchmark Girl WODs and Hero WODs, see full history and percentage charts for lifts. Dark look with skulls, bats and blood red accents, tabs, search and bottom sheets, similar to the PR section of Wodify or SugarWOD.">
+<meta name="theme-color" content="#0b090a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="My PRs">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b090a'/%3E%3Cpath fill-rule='evenodd' fill='%23d9d0c8' transform='translate(6 6) scale(.81)' d='M32%204C17%204%207%2014%207%2028c0%207%203%2012%207%2015l1%209c0%202%202%204%204%204h3v-5h4v5h4v-5h4v5h4v-5h4v5h3c2%200%204-2%204-4l1-9c4-3%207-8%207-15C57%2014%2047%204%2032%204zM14%2027c4-1%209%201%2013%205-1%205-4%208-8%208s-6-4-5-13zM50%2027c-4-1-9%201-13%205%201%205%204%208%208%208s6-4%205-13zM32%2038l-3.5%207h7zM31%204.5l2.5%206.5-3%204%202.5%206-1.6.6-2.6-6.4%203-4-2.4-6.5z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root,:root[data-theme]{color-scheme:dark;--bg:#0b090a;--card:#151012;--ink:#ece5df;--mute:#8f8388;--line:#2a1f23;--acc:#c1121f;--acc2:#3a0b10;--bone:#e9e2dc}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg) radial-gradient(ellipse at 50% -10%,#2a0a0e 0,transparent 60%) no-repeat;color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;min-height:100vh}
+h1,h2,h3,.big{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:700;line-height:1.05;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="skull" viewBox="0 0 64 64"><path fill-rule="evenodd" d="M32 4C17 4 7 14 7 28c0 7 3 12 7 15l1 9c0 2 2 4 4 4h3v-5h4v5h4v-5h4v5h4v-5h4v5h3c2 0 4-2 4-4l1-9c4-3 7-8 7-15C57 14 47 4 32 4zM14 27c4-1 9 1 13 5-1 5-4 8-8 8s-6-4-5-13zM50 27c-4-1-9 1-13 5 1 5 4 8 8 8s6-4 5-13zM32 38l-3.5 7h7zM31 4.5l2.5 6.5-3 4 2.5 6-1.6.6-2.6-6.4 3-4-2.4-6.5z" fill="currentColor"/></symbol>
+ <symbol id="bat" viewBox="0 0 100 50"><path d="M50 16l-3-9 5 6 5-6-3 9c2 1 3 3 3 5 6-7 16-9 26-7-3 3-4 7-3 11-6-2-11 0-13 5-4-3-9-3-12 1-2-2-4-3-5-3s-3 1-5 3c-3-4-8-4-12-1-2-5-7-7-13-5 1-4 0-8-3-11 10-2 20 0 26 7 0-2 1-4 3-5z" fill="currentColor"/></symbol>
+</svg>
+<style>
+header{position:relative;overflow:hidden;background:linear-gradient(#120c0e,#1c0d10);color:var(--bone);padding:34px 16px 0;border-bottom:1px solid #3a1318}
+.bats{position:absolute;inset:0;pointer-events:none;color:#a3303b}
+.bats svg{position:absolute;height:auto;aspect-ratio:2;animation:flap 3.2s ease-in-out infinite}
+@keyframes flap{50%{transform:translateY(-5px) scaleX(.86)}}
+.top{position:relative;max-width:760px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand svg{width:54px;height:54px;color:var(--bone);flex:none;filter:drop-shadow(0 2px 6px #000)}
+header h1{font-size:46px;font-weight:800;color:var(--bone);letter-spacing:.5px}
+header p{margin:0;color:var(--mute);font-size:15px}
+.hbtn{background:#241619;border:1px solid #3a1f25;color:var(--bone);border-radius:12px;min-height:44px;padding:0 14px;font-weight:600}
+.tabs{position:relative;max-width:760px;margin:14px auto 0;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:none;background:none;border:0;color:var(--mute);padding:12px 14px;font:700 19px "Barlow Condensed",sans-serif;border-bottom:3px solid transparent}
+.tabs button[aria-selected=true]{color:var(--bone);border-color:var(--acc)}
+</style>
+<header>
+  <div class="bats" aria-hidden="true">
+    <svg style="top:8px;right:20%;width:58px"><use href="#bat"/></svg>
+    <svg style="top:4px;right:3%;width:38px;animation-delay:-1s"><use href="#bat"/></svg>
+    <svg style="top:12px;left:40%;width:32px;animation-delay:-2s;color:#6e2029"><use href="#bat"/></svg>
+    <svg style="top:2px;left:60%;width:26px;animation-delay:-.5s;color:#6e2029"><use href="#bat"/></svg>
+  </div>
+  <div class="top">
+    <div class="brand"><svg aria-hidden="true"><use href="#skull"/></svg><div><h1>My PRs</h1><p id="sum">Lifts, skills, Girls &amp; Heroes</p></div></div>
+    <button class="hbtn" id="menuBtn" aria-label="Settings and backup">⚙︎</button>
+  </div>
+  <nav class="tabs" id="tabs" role="tablist"></nav>
+</header>
+
+<style>
+main{max-width:760px;margin:auto;padding:14px 16px 100px}
+.search{display:flex;gap:8px;margin-bottom:12px}
+.search input{flex:1;min-height:48px;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:0 14px;font-size:16px}
+.add{min-height:48px;border:0;border-radius:14px;background:var(--acc);color:#fff;padding:0 16px;font-weight:600}
+.filt{display:flex;gap:8px;margin:0 0 12px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px;min-height:38px;font-size:15px}
+.chip[aria-pressed=true]{background:var(--bone);color:#0b090a;border-color:var(--bone)}
+.list{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;width:100%;text-align:start;background:none;border:0;border-top:1px solid var(--line);padding:14px 16px;min-height:64px}
+.row:first-child{border-top:0}
+.row .nm{flex:1;font-weight:600;font-size:17px}
+.row .nm small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.row .pr{font:700 24px "Barlow Condensed",sans-serif;color:var(--bone);text-align:end;white-space:nowrap}
+.row .pr small{display:block;font:400 12px Barlow,sans-serif;color:var(--mute)}
+.row .none{color:var(--mute);font:500 15px Barlow,sans-serif}
+.empty{padding:30px 16px;text-align:center;color:var(--mute)}
+.empty svg{display:block;width:48px;height:48px;margin:0 auto 10px;color:#3a2a2e}
+.loading{padding:30px;text-align:center;color:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin-top:14px;text-align:center}
+</style>
+<main>
+  <div class="search">
+    <input id="q" type="search" placeholder="Search movements or WODs" aria-label="Search">
+    <button class="add" id="addMv">+ Custom</button>
+  </div>
+  <div class="filt" id="filt">
+    <button class="chip" data-f="all" aria-pressed="true">All</button>
+    <button class="chip" data-f="logged" aria-pressed="false">With a PR</button>
+    <button class="chip" data-f="todo" aria-pressed="false">Not logged yet</button>
+  </div>
+  <div class="list" id="list"><div class="loading">Loading your PRs…</div></div>
+  <p class="note" id="where"></p>
+</main>
+
+<style>
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center;z-index:9}
+.ov.on{display:flex}
+.sheet{background:var(--bg);width:100%;max-width:640px;max-height:92vh;overflow-y:auto;border-radius:22px 22px 0 0;padding:10px 18px calc(24px + env(safe-area-inset-bottom));animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.grab{width:44px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 12px}
+.shead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.shead h2{font-size:34px;font-weight:800}
+.x{border:0;background:var(--card);border-radius:50%;width:44px;height:44px;font-size:20px;flex:none}
+.desc{color:var(--mute);margin:6px 0 0;font-size:15px}
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#7d0a13,#c1121f);color:#fff;border-radius:18px;padding:16px 18px;margin:14px 0;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap}
+.hero .big{font-size:56px;font-weight:800}
+.hero>svg{position:absolute;right:-14px;bottom:-18px;width:120px;height:120px;color:rgba(0,0,0,.25)}
+.hero>*{position:relative}
+.hero span{opacity:.9;font-size:14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0}
+.box h3{font-size:22px;margin-bottom:10px}
+.f{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.f label{display:grid;gap:4px;font-size:13px;color:var(--mute);font-weight:500}
+.f .w{grid-column:1/-1}
+.f input,.f select,.f textarea,textarea{min-height:46px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:8px 12px;font-size:16px;width:100%}
+.tg{display:flex;gap:8px}
+.tg button{flex:1;min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:12px;font-weight:600}
+.tg button[aria-pressed=true]{background:var(--bone);color:#0b090a;border-color:var(--bone)}
+.save{width:100%;min-height:52px;border:0;border-radius:14px;background:var(--acc);color:#fff;font:700 20px "Barlow Condensed",sans-serif;margin-top:12px}
+.err{color:var(--acc);font-size:14px;min-height:20px;margin-top:6px}
+.hist{list-style:none;margin:0;padding:0}
+.hist li{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.hist li:first-child{border-top:0}
+.hist .v{font:700 22px "Barlow Condensed",sans-serif;min-width:5.5em}
+.hist .m{flex:1;font-size:14px;color:var(--mute)}
+.hist .m b{color:var(--ink);font-weight:600}
+.badge{background:var(--acc2);color:#ff5a64;font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;margin-inline-start:4px}
+.del{border:0;background:none;color:var(--mute);min-width:44px;min-height:44px;border-radius:10px}
+.del.sure{background:var(--acc);color:#fff;font-size:13px;padding:0 8px}
+.pct{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.pct div{background:var(--bg);border-radius:10px;padding:8px;text-align:center}
+.pct b{display:block;font:700 22px "Barlow Condensed",sans-serif}
+.pct span{font-size:12px;color:var(--mute)}
+svg.spark{width:100%;height:110px;display:block}
+.sec{width:100%;min-height:48px;border:1px solid var(--line);background:var(--card);border-radius:14px;font-weight:600;margin-top:8px}
+.danger{color:var(--acc)}
+</style>
+<div class="ov" id="ov" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
+
+<script>
+{
+const DEF=[
+// [name, cat, type, desc]  type: w=weight, t=time (lower better), r=reps, a=AMRAP rounds+reps
+["Back Squat","lifts","w"],["Front Squat","lifts","w"],["Overhead Squat","lifts","w"],["Deadlift","lifts","w"],["Sumo Deadlift","lifts","w"],
+["Clean","lifts","w"],["Power Clean","lifts","w"],["Hang Clean","lifts","w"],["Hang Power Clean","lifts","w"],["Clean & Jerk","lifts","w"],
+["Snatch","lifts","w"],["Power Snatch","lifts","w"],["Hang Snatch","lifts","w"],["Hang Power Snatch","lifts","w"],["Squat Snatch","lifts","w"],
+["Jerk","lifts","w"],["Push Jerk","lifts","w"],["Split Jerk","lifts","w"],["Push Press","lifts","w"],["Strict Press","lifts","w"],
+["Bench Press","lifts","w"],["Thruster","lifts","w"],["Cluster","lifts","w"],["Weighted Pull-up","lifts","w"],
+["Max Pull-ups (kipping)","gym","r"],["Max Strict Pull-ups","gym","r"],["Max Chest-to-Bar","gym","r"],["Max Bar Muscle-ups","gym","r"],["Max Ring Muscle-ups","gym","r"],
+["Max Strict HSPU","gym","r"],["Max Kipping HSPU","gym","r"],["Max Toes-to-Bar","gym","r"],["Max Double-Unders","gym","r"],["Max Push-ups","gym","r"],
+["Max Ring Dips","gym","r"],["Max Pistols","gym","r"],["Handstand Walk (ft)","gym","r"],["Max Burpees 1 min","gym","r"],
+["500m Row","gym","t"],["2000m Row","gym","t"],["1 Mile Run","gym","t"],["5K Run","gym","t"],
+["Angie","girls","t","100 pull-ups, 100 push-ups, 100 sit-ups, 100 air squats"],
+["Annie","girls","t","50-40-30-20-10 double-unders and sit-ups"],
+["Barbara","girls","t","5 rounds: 20 pull-ups, 30 push-ups, 40 sit-ups, 50 squats, 3 min rest"],
+["Chelsea","girls","r","EMOM 30 min: 5 pull-ups, 10 push-ups, 15 squats (score: rounds completed)"],
+["Cindy","girls","a","20 min AMRAP: 5 pull-ups, 10 push-ups, 15 air squats"],
+["Diane","girls","t","21-15-9 deadlifts 225/155 lb and handstand push-ups"],
+["Elizabeth","girls","t","21-15-9 squat cleans 135/95 lb and ring dips"],
+["Fran","girls","t","21-15-9 thrusters 95/65 lb and pull-ups"],
+["Grace","girls","t","30 clean & jerks for time, 135/95 lb"],
+["Helen","girls","t","3 rounds: 400m run, 21 KB swings 53/35 lb, 12 pull-ups"],
+["Isabel","girls","t","30 snatches for time, 135/95 lb"],
+["Jackie","girls","t","1000m row, 50 thrusters 45/35 lb, 30 pull-ups"],
+["Karen","girls","t","150 wall-ball shots 20/14 lb"],
+["Kelly","girls","t","5 rounds: 400m run, 30 box jumps, 30 wall balls"],
+["Eva","girls","t","5 rounds: 800m run, 30 KB swings 70/53 lb, 30 pull-ups"],
+["Linda","girls","t","10-9-8-…-1: deadlift 1.5×BW, bench BW, clean 0.75×BW"],
+["Mary","girls","a","20 min AMRAP: 5 HSPU, 10 pistols, 15 pull-ups"],
+["Nancy","girls","t","5 rounds: 400m run, 15 overhead squats 95/65 lb"],
+["Amanda","girls","t"],["Lynne","girls","r"],["Nicole","girls","r"],["Gwen","girls","w"],["Candy","girls","t"],["Maggie","girls","t"],["Hope","girls","r"],["Marguerita","girls","t"],
+["Murph","heroes","t","1 mile run, 100 pull-ups, 200 push-ups, 300 squats, 1 mile run (vest optional)"],
+["DT","heroes","t","5 rounds: 12 deadlifts, 9 hang power cleans, 6 push jerks, 155/105 lb"],
+["JT","heroes","t","21-15-9 HSPU, ring dips, push-ups"],
+["Michael","heroes","t","3 rounds: 800m run, 50 back extensions, 50 sit-ups"],
+["Nate","heroes","a","20 min AMRAP: 2 muscle-ups, 4 HSPU, 8 KB swings 70/53 lb"],
+["Randy","heroes","t","75 power snatches for time, 75/55 lb"],
+["Ryan","heroes","t","5 rounds: 7 muscle-ups, 21 burpees"],
+["Kalsu","heroes","t","100 thrusters 135/95 lb, 5 burpees at the top of every minute"],
+["Badger","heroes","t"],["Bert","heroes","t"],["Chad","heroes","t"],["Daniel","heroes","t"],["Danny","heroes","a"],["Glen","heroes","t"],["Griff","heroes","t"],
+["Hansen","heroes","t"],["Holbrook","heroes","t"],["Jason","heroes","t"],["Jerry","heroes","t"],["Josh","heroes","t"],["Joshie","heroes","t"],["Luce","heroes","t"],
+["Lumberjack 20","heroes","t"],["Manion","heroes","t"],["McGhee","heroes","a"],["Nutts","heroes","t"],["Small","heroes","t"],["The Seven","heroes","t"],["Tommy V","heroes","t"],["Whitten","heroes","t"],["Wittman","heroes","t"]
+];
+const slug=s=>s.toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const BASE=DEF.map(([n,c,t,d])=>({id:slug(n),n,c,t,d:d||''}));
+const TABS=[["lifts","Lifts"],["gym","Skills & Cardio"],["girls","Girls"],["heroes","Heroes"],["custom","Custom"]];
+const TYPES={w:"Weight",t:"Time (faster is better)",r:"Reps / count",a:"Rounds + reps (AMRAP)"};
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fmtDate=s=>{if(!s)return'';const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})};
+
+let data={},cfg={unit:'lb'},tab='lifts',filt='all',db=null,uid=null,ready=false,useLocal=false;
+const LK='crossfit-prs-v1';
+
+// ---------- scoring ----------
+const parseScore=(t,s)=>{s=String(s).trim();if(!s)return null;
+  if(t==='t'){const p=s.split(':').map(Number);if(p.some(isNaN)||p.length>3)return null;return p.reduce((a,b)=>a*60+b,0)}
+  if(t==='a'){const m=s.match(/^(\d+)\s*(?:\+\s*(\d+))?$/);if(!m)return null;return +m[1]*1000+(+(m[2]||0))}
+  const n=parseFloat(s.replace(',','.'));return isNaN(n)||n<0?null:n};
+const fmtTime=v=>{v=Math.round(v);const h=Math.floor(v/3600),m=Math.floor(v%3600/60),s=v%60;return(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s).padStart(2,'0')};
+const toKg=(v,u)=>u==='kg'?v:v*0.45359237;
+const inUnit=(e)=>{const kg=toKg(e.v,e.u||'lb');return cfg.unit==='kg'?kg:kg/0.45359237};
+const r1=v=>Math.round(v*10)/10;
+const show=(m,e)=>m.t==='w'?r1(inUnit(e))+' '+cfg.unit:m.t==='t'?fmtTime(e.v):m.t==='a'?Math.floor(e.v/1000)+(e.v%1000?' + '+e.v%1000:'')+' rds':e.v+'';
+const cmpV=(m,e)=>m.t==='w'?toKg(e.v,e.u||'lb'):e.v;
+const better=(m,a,b)=>m.t==='t'?cmpV(m,a)<cmpV(m,b):cmpV(m,a)>cmpV(m,b);
+const bestOf=(m,es)=>{let b=null;for(const e of es){if(!b||better(m,e,b)||(cmpV(m,e)===cmpV(m,b)&&e.rx&&!b.rx))b=e}return b};
+const entries=id=>(data[id]?.entries||[]).slice().sort((a,b)=>(b.d||'').localeCompare(a.d||'')||(b.ts||0)-(a.ts||0));
+const allMoves=()=>{const out=BASE.slice();for(const[id,o]of Object.entries(data))if(o&&o.custom)out.push({id,n:o.n,c:'custom',t:o.t,d:o.desc||'',sub:o.cat});return out};
+const mv=id=>allMoves().find(m=>m.id===id);
+
+// ---------- storage ----------
+const P=()=>'data/users/'+uid;
+function loadLocal(){try{const s=JSON.parse(localStorage.getItem(LK)||'{}');data=s.data||{};cfg=Object.assign(cfg,s.cfg||{})}catch(e){}}
+function saveLocal(){try{localStorage.setItem(LK,JSON.stringify({data,cfg}))}catch(e){}}
+async function persist(id){
+  if(useLocal){saveLocal();return}
+  if(!db)return;
+  try{const o=data[id];
+    if(!o||(!o.custom&&!(o.entries||[]).length))await db.doc(P()+'/'+id).delete();
+    else await db.doc(P()+'/'+id).set(o);
+  }catch(e){toast('Could not save. Check your connection.')}
+}
+async function persistCfg(){if(useLocal)return saveLocal();if(db)try{await db.doc(P()+'/zz-settings').set({unit:cfg.unit})}catch(e){}}
+
+function boot(){
+  useLocal=true;ready=true;loadLocal();
+  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+  let ok=true;try{localStorage.setItem(LK+'-t','1');localStorage.removeItem(LK+'-t')}catch(e){ok=false}
+  $('where').innerHTML=ok?'Your PRs are stored only in this phone’s browser, nowhere else. Copy a backup from Settings now and then.':'<b>This browser is blocking storage</b>, so results will be lost when you close the page. Try Safari or Chrome outside private mode.';
+  render();
+}
+
+// ---------- list ----------
+function renderTabs(){$('tabs').innerHTML=TABS.map(([k,l])=>`<button role="tab" data-t="${k}" aria-selected="${k===tab}">${l}</button>`).join('')}
+function render(){
+  renderTabs();
+  const all=allMoves();let n=0;for(const m of all)if((data[m.id]?.entries||[]).length)n++;
+  $('sum').textContent=n?`${n} movement${n>1?'s':''} with a PR`:'Lifts, skills, Girls & Heroes';
+  if(!ready)return;
+  const q=$('q').value.trim().toLowerCase();
+  let ms=q?all.filter(m=>(m.n+' '+m.d).toLowerCase().includes(q)):all.filter(m=>m.c===tab);
+  if(filt!=='all')ms=ms.filter(m=>!!(data[m.id]?.entries||[]).length===(filt==='logged'));
+  if(!ms.length){$('list').innerHTML=`<div class="empty"><svg aria-hidden="true"><use href="#skull"/></svg>${tab==='custom'&&!q?'No custom movements yet. Tap <b>+ Custom</b> to add a box WOD or anything else.':'Nothing here.'}</div>`;return}
+  $('list').innerHTML=ms.map(m=>{const es=entries(m.id),b=bestOf(m,es);
+    const sub=q?TABS.find(t=>t[0]===m.c)[1]:(m.d?m.d:'');
+    return`<button class="row" data-id="${esc(m.id)}"><span class="nm">${esc(m.n)}${sub?`<small>${esc(sub)}</small>`:''}</span>${b?`<span class="pr">${esc(show(m,b))}${b.rx===false?' <small style="display:inline">sc</small>':''}<small>${esc(fmtDate(b.d))}</small></span>`:'<span class="none">Add PR ›</span>'}</button>`}).join('');
+}
+
+// ---------- sheet ----------
+let cur=null,delArm=null;
+const ov=$('ov'),sh=$('sheet');
+function openSheet(html){sh.innerHTML='<div class="grab"></div>'+html;ov.classList.add('on');document.body.style.overflow='hidden'}
+function closeSheet(){ov.classList.remove('on');document.body.style.overflow='';cur=null;render()}
+function refreshSheet(){if(cur&&ov.classList.contains('on'))openMove(cur,true)}
+
+function openMove(id,keep){
+  const m=mv(id);if(!m)return closeSheet();cur=id;
+  const es=entries(id),b=bestOf(m,es);
+  const keepVals=keep?{v:$('ev')?.value,d:$('ed')?.value,n:$('en')?.value,rx:$('rxY')?.getAttribute('aria-pressed')}:null;
+  const ph=m.t==='w'?'e.g. 185':m.t==='t'?'mm:ss e.g. 4:32':m.t==='a'?'rounds+reps e.g. 18+7':'e.g. 25';
+  let html=`<div class="shead"><div><h2>${esc(m.n)}</h2>${m.d?`<p class="desc">${esc(m.d)}</p>`:''}</div><button class="x" data-close aria-label="Close">✕</button></div>`;
+  html+=b?`<div class="hero"><svg aria-hidden="true"><use href="#skull"/></svg><div><span>Current PR${b.rx===false?' (scaled)':''}</span><div class="big">${esc(show(m,b))}</div></div><span>${esc(fmtDate(b.d))}</span></div>`
+         :`<div class="hero"><svg aria-hidden="true"><use href="#skull"/></svg><div><span>No PR yet</span><div class="big">—</div></div><span>Log your first one below</span></div>`;
+  html+=`<div class="box"><h3>Log a result</h3><form id="ef" class="f" novalidate>
+    <label>${m.t==='w'?'Weight ('+cfg.unit+')':m.t==='t'?'Time':m.t==='a'?'Score':'Reps'}<input id="ev" ${m.t==='t'||m.t==='a'?'inputmode="numeric"':'inputmode="decimal"'} placeholder="${ph}" autocomplete="off"></label>
+    <label>Date<input id="ed" type="date" value="${today()}" max="${today()}"></label>
+    <div class="w tg" role="group" aria-label="Rx or scaled"><button type="button" id="rxY" aria-pressed="true">Rx</button><button type="button" id="rxN" aria-pressed="false">Scaled</button></div>
+    <p class="w desc" style="margin:-4px 0 0;font-size:13px">Logging an old result? Just change the date.</p>
+    <label class="w">Notes (optional)<input id="en" placeholder="${m.t==='w'?'e.g. touch-and-go, belt':'e.g. 65 lb, banded pull-ups'}" maxlength="140"></label>
+    <div class="w"><button class="save" type="submit">Save result</button><div class="err" id="err" role="alert"></div></div></form></div>`;
+  if(m.t==='w'&&b){const pr=inUnit(b),step=cfg.unit==='kg'?1:5;
+    html+=`<div class="box"><h3>Percentages of ${esc(show(m,b))}</h3><div class="pct">${[50,55,60,65,70,75,80,85,90,95,100,105].map(p=>`<div><b>${Math.round(pr*p/100/step)*step}</b><span>${p}%</span></div>`).join('')}</div></div>`}
+  if(es.length>1)html+=`<div class="box"><h3>Progress</h3><svg class="spark" id="spark" role="img" aria-label="Progress chart"></svg></div>`;
+  if(es.length){html+=`<div class="box"><h3>History (${es.length})</h3><ul class="hist">${es.map(e=>`<li><span class="v">${esc(show(m,e))}</span><span class="m"><b>${esc(fmtDate(e.d))}</b>${e===b?'<span class="badge">PR</span>':''}${e.rx===false?' · Scaled':' · Rx'}${e.n?'<br>'+esc(e.n):''}</span><button class="del" data-del="${e.ts}" aria-label="Delete entry">🗑</button></li>`).join('')}</ul></div>`}
+  if(m.c==='custom')html+=`<button class="sec danger" id="delMv">Delete this custom movement</button>`;
+  if(!keep||!ov.classList.contains('on'))openSheet(html);else{const st=sh.scrollTop;sh.innerHTML='<div class="grab"></div>'+html;sh.scrollTop=st}
+  if(keepVals){if(keepVals.v)$('ev').value=keepVals.v;if(keepVals.d)$('ed').value=keepVals.d;if(keepVals.n)$('en').value=keepVals.n;if(keepVals.rx==='false')setRx(false)}
+  if(es.length>1)drawSpark(m,es);
+}
+function setRx(y){$('rxY').setAttribute('aria-pressed',y);$('rxN').setAttribute('aria-pressed',!y)}
+function drawSpark(m,es){const svg=$('spark');const pts=es.slice().reverse();const W=svg.clientWidth||300,H=110,pad=14;
+  const vs=pts.map(e=>m.t==='w'?inUnit(e):e.v);let lo=Math.min(...vs),hi=Math.max(...vs);if(lo===hi){lo-=1;hi+=1}
+  const x=i=>pad+(W-2*pad)*(pts.length===1?.5:i/(pts.length-1));
+  const y=v=>{const f=(v-lo)/(hi-lo);return m.t==='t'?pad+f*(H-2*pad):H-pad-f*(H-2*pad)};
+  const d=vs.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)).join(' ');
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  svg.innerHTML=`<path d="${d}" fill="none" stroke="#c1121f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`+vs.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="4.5" fill="#c1121f"/>`).join('');
+}
+function saveEntry(){
+  const m=mv(cur),raw=$('ev').value,v=parseScore(m.t,raw);
+  if(v===null){$('err').textContent=m.t==='t'?'Enter a time like 4:32 or 1:02:15.':m.t==='a'?'Enter rounds, or rounds+reps like 18+7.':'Enter a number.';return}
+  const e={v,d:$('ed').value||today(),rx:$('rxY').getAttribute('aria-pressed')==='true',n:$('en').value.trim(),ts:Date.now()};
+  if(m.t==='w')e.u=cfg.unit;
+  const prev=bestOf(m,data[cur]?.entries||[]);
+  data[cur]=data[cur]||{entries:[]};data[cur].entries=(data[cur].entries||[]).concat(e);
+  persist(cur);
+  const isPR=!prev||better(m,e,prev);
+  $('ev').value='';$('en').value='';openMove(cur,true);
+  toast(isPR?'💀 New PR! '+show(m,e):'Saved '+show(m,e));
+}
+
+function openAddMove(){
+  cur=null;
+  openSheet(`<div class="shead"><div><h2>Custom movement</h2><p class="desc">Add a box benchmark, an odd lift, a cardio test, anything.</p></div><button class="x" data-close aria-label="Close">✕</button></div>
+  <div class="box"><form id="mf" class="f" novalidate>
+   <label class="w">Name<input id="mn" maxlength="60" placeholder="e.g. Filthy Fifty, Turkish Get-up" autocomplete="off"></label>
+   <label class="w">How is it scored?<select id="mt">${Object.entries(TYPES).map(([k,l])=>`<option value="${k}">${esc(l)}</option>`).join('')}</select></label>
+   <label class="w">Description (optional)<input id="md" maxlength="200" placeholder="e.g. 50 reps each of 10 movements"></label>
+   <div class="w"><button class="save" type="submit">Add movement</button><div class="err" id="err" role="alert"></div></div></form></div>`);
+}
+function addMove(){
+  const n=$('mn').value.trim();if(!n){$('err').textContent='Give it a name.';return}
+  let id='c-'+slug(n)||'c-'+Date.now();if(mv(id))id+='-'+Date.now().toString(36);
+  data[id]={custom:true,n,t:$('mt').value,desc:$('md').value.trim(),entries:[]};persist(id);
+  tab='custom';$('q').value='';openMove(id);
+}
+
+function openSettings(){
+  cur=null;
+  openSheet(`<div class="shead"><div><h2>Settings</h2></div><button class="x" data-close aria-label="Close">✕</button></div>
+  <div class="box"><h3>Weight unit</h3><div class="tg"><button type="button" data-unit="lb" aria-pressed="${cfg.unit==='lb'}">lb</button><button type="button" data-unit="kg" aria-pressed="${cfg.unit==='kg'}">kg</button></div>
+  <p class="desc">Existing PRs are converted automatically.</p></div>
+  <div class="box"><h3>Add old results in bulk</h3><p class="desc" style="margin-top:0">One result per line: <b>movement, date, result</b>, and optionally <b>scaled</b> and a note. Dates can be 2023-05-14 or 5/14/2023.</p>
+  <textarea id="bulk" rows="6" style="margin-top:10px" placeholder="Back Squat, 2022-03-10, 225&#10;Back Squat, 2023-01-18, 255&#10;Fran, 6/2/2023, 5:41, scaled, 65 lb&#10;Cindy, 2024-02-01, 18+7&#10;Murph, 2024-05-27, 48:10"></textarea>
+  <button class="sec" id="doBulk">Add these results</button>
+  <div class="err" id="berr" role="alert" style="white-space:pre-line"></div></div>
+  <div class="box"><h3>Backup</h3><p class="desc" style="margin-top:0">${cfg.lastBk?'Last copied '+esc(fmtDate(cfg.lastBk))+'.':'You haven’t copied a backup yet.'} If you clear Safari or Chrome data or change phones, this is how you get your PRs back.</p><p class="desc" style="margin-top:0">Copy this text and keep it in your notes or email it to yourself. Paste it back below to restore.</p>
+  <textarea id="bk" rows="4" readonly style="margin-top:10px">${esc(JSON.stringify({app:'crossfit-prs',v:1,cfg,data}))}</textarea>
+  <button class="sec" id="cpy">Copy backup</button>
+  <h3 style="margin-top:18px">Restore / import</h3>
+  <textarea id="imp" rows="3" placeholder="Paste a backup here"></textarea>
+  <button class="sec" id="doImp">Import (merges with what you have)</button>
+  <div class="err" id="err" role="alert"></div></div>
+  <div class="box"><h3>Put it on your home screen</h3><p class="desc" style="margin-top:0"><b>iPhone:</b> open this page in Safari, tap Share, then <i>Add to Home Screen</i>.<br><b>Android:</b> open it in Chrome, tap ⋮, then <i>Add to Home screen</i>.</p></div>`);
+}
+function doImport(){
+  try{const o=JSON.parse($('imp').value);if(!o||typeof o.data!=='object')throw 0;
+    let n=0;for(const[id,v]of Object.entries(o.data)){if(!v||!Array.isArray(v.entries))continue;
+      const ex=data[id]||(v.custom?{custom:true,n:String(v.n||id).slice(0,60),t:TYPES[v.t]?v.t:'r',desc:String(v.desc||'').slice(0,200),entries:[]}:{entries:[]});
+      const have=new Set((ex.entries||[]).map(e=>e.ts));
+      for(const e of v.entries){if(typeof e.v!=='number'||have.has(e.ts))continue;ex.entries.push({v:e.v,d:String(e.d||'').slice(0,10),rx:e.rx!==false,n:String(e.n||'').slice(0,140),ts:e.ts||Date.now()+n,...(e.u?{u:e.u==='kg'?'kg':'lb'}:{})});n++}
+      data[id]=ex;persist(id)}
+    $('imp').value='';$('err').textContent=`Imported ${n} result${n===1?'':'s'}.`;render();
+  }catch(e){$('err').textContent='That doesn\'t look like a backup from this app.'}
+}
+
+const normD=s=>{s=s.trim();let m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);if(m)return m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0');
+  m=s.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4})$/);if(m){const y=m[3].length===2?'20'+m[3]:m[3];return y+'-'+m[1].padStart(2,'0')+'-'+m[2].padStart(2,'0')}return null};
+const key=s=>s.toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]/g,'');
+function doBulk(){
+  const lines=$('bulk').value.split('\n').map(l=>l.trim()).filter(Boolean);if(!lines.length){$('berr').textContent='Paste or type some lines first.';return}
+  const ms=allMoves(),bad=[];let n=0,t0=Date.now();
+  for(const[i,l]of lines.entries()){
+    const p=l.split(/[,;\t]/).map(s=>s.trim());
+    const k=key(p[0]||''),m=ms.find(x=>key(x.n)===k)||ms.find(x=>key(x.n).replace(/^max/,'')===k)||ms.find(x=>key(x.n).startsWith(k)&&k.length>3);
+    if(!m){bad.push(`Line ${i+1}: no movement called “${p[0]}”. Add it under + Custom first.`);continue}
+    const d=normD(p[1]||'');if(!d){bad.push(`Line ${i+1}: couldn’t read the date “${p[1]||''}”.`);continue}
+    const v=parseScore(m.t,p[2]||'');if(v===null){bad.push(`Line ${i+1}: couldn’t read the result “${p[2]||''}”.`);continue}
+    let rx=true,rest=p.slice(3);if(rest[0]&&/^(sc|scaled|scale)$/i.test(rest[0])){rx=false;rest=rest.slice(1)}else if(rest[0]&&/^rx$/i.test(rest[0]))rest=rest.slice(1);
+    const e={v,d,rx,n:rest.join(', ').slice(0,140),ts:t0+i};if(m.t==='w')e.u=cfg.unit;
+    data[m.id]=data[m.id]||{entries:[]};data[m.id].entries=(data[m.id].entries||[]).concat(e);n++;
+  }
+  saveLocal();render();
+  $('bulk').value=bad.length?lines.filter((l,i)=>bad.some(b=>b.startsWith(`Line ${i+1}:`))).join('\n'):'';
+  $('berr').textContent=`Added ${n} result${n===1?'':'s'}.`+(bad.length?`\n${bad.join('\n')}\nThe lines that didn’t work are left in the box so you can fix them.`:'');
+  if(n)toast(`Added ${n} result${n===1?'':'s'}`);
+}
+
+let tt;function toast(msg){let t=$('toast');if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('role','status');t.style.cssText='position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#c1121f;color:#fff;padding:12px 18px;border-radius:14px;font-weight:600;z-index:20;max-width:90vw;box-shadow:0 6px 24px rgba(0,0,0,.25)';document.body.appendChild(t)}
+  t.textContent=msg;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',2600)}
+
+// ---------- events ----------
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;tab=b.dataset.t;$('q').value='';render()});
+$('filt').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;filt=b.dataset.f;for(const c of $('filt').children)c.setAttribute('aria-pressed',c===b);render()});
+$('q').addEventListener('input',render);
+$('list').addEventListener('click',e=>{const r=e.target.closest('[data-id]');if(r)openMove(r.dataset.id)});
+$('addMv').addEventListener('click',openAddMove);
+$('menuBtn').addEventListener('click',openSettings);
+ov.addEventListener('click',e=>{if(e.target===ov||e.target.closest('[data-close]'))closeSheet()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.classList.contains('on'))closeSheet()});
+sh.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='ef')saveEntry();if(e.target.id==='mf')addMove()});
+sh.addEventListener('click',async e=>{const t=e.target;
+  if(t.id==='rxY')setRx(true);if(t.id==='rxN')setRx(false);
+  const d=t.closest('[data-del]');
+  if(d){const ts=+d.dataset.del;if(delArm!==ts){delArm=ts;for(const x of sh.querySelectorAll('.del.sure')){x.classList.remove('sure');x.textContent='🗑'}d.classList.add('sure');d.textContent='Delete?';return}
+    delArm=null;data[cur].entries=data[cur].entries.filter(x=>x.ts!==ts);persist(cur);openMove(cur,true);toast('Entry deleted')}
+  if(t.id==='delMv'){if(t.dataset.sure){delete data[cur];persist(cur);tab='custom';closeSheet();toast('Movement deleted')}else{t.dataset.sure=1;t.textContent='Tap again to delete it and all its results'}}
+  const u=t.closest('[data-unit]');if(u){cfg.unit=u.dataset.unit;persistCfg();openSettings();render()}
+  if(t.id==='cpy'){try{await navigator.clipboard.writeText($('bk').value);cfg.lastBk=today();saveLocal();toast('Backup copied. Paste it into Notes or an email to yourself.')}catch(err){$('bk').select();toast('Select all and copy the text above')}}
+  if(t.id==='doImp')doImport();
+  if(t.id==='doBulk')doBulk();
+});
+
+render();boot();
+}
+</script>
+</body>
+</html>
